@@ -1,0 +1,91 @@
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --danger: #ef4444;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.app { max-width: 1160px; margin: 0 auto; padding: 2rem 1rem; }
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.top h1 { margin: 0 0 0.25rem; font-size: 1.6rem; }
+.top p { margin: 0; color: var(--muted); }
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem;
+}
+.form-grid { display: grid; gap: 0.85rem; }
+.form-grid h2 { margin: 0; font-size: 1.15rem; }
+label { display: grid; gap: 0.35rem; font-size: 0.9rem; color: var(--muted); }
+input, select {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0f172a;
+  color: var(--text);
+}
+.err { color: #fca5a5; font-size: 0.8rem; }
+
+.toolbar { margin-bottom: 0.75rem; }
+.actions, .row-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.btn {
+  border: 1px solid var(--border);
+  background: #0f172a;
+  color: var(--text);
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: #0f172a; border-color: transparent; font-weight: 600; }
+.btn.danger { background: rgba(239, 68, 68, 0.15); border-color: var(--danger); color: #fecaca; }
+.btn.small { padding: 0.35rem 0.65rem; font-size: 0.82rem; }
+
+.table-wrap { overflow-x: auto; padding: 0; }
+table { width: 100%; border-collapse: collapse; min-width: 620px; }
+th, td { padding: 0.75rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; }
+
+.badge { padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.78rem; background: #0f172a; }
+.badge.active { color: #4ade80; }
+.badge.completed { color: #38bdf8; }
+.badge.on-hold { color: #fbbf24; }
+.empty { text-align: center; color: var(--muted); padding: 2rem; }
